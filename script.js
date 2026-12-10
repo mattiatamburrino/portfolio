@@ -331,6 +331,140 @@
     render();
   }
 
+  /* ---------- Scorrimento morbido con inerzia (solo mouse/trackpad) ---------- */
+  // La rotella non salta: la pagina "scivola" verso la destinazione e rallenta.
+  // Su touch resta lo scroll nativo; con "riduci movimento" è disattivato.
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let smoothTo = null; // usato anche dai link interni
+  if (finePointer && !reduceMotion) {
+    const root = document.documentElement;
+    root.classList.add('has-smooth');
+    const EASE = 0.095;
+    let current = window.scrollY;
+    let target = current;
+    let running = false;
+    let lastSet = current;
+    const maxScroll = () => root.scrollHeight - window.innerHeight;
+    const clampY = (y) => Math.max(0, Math.min(maxScroll(), y));
+
+    let lastT = 0;
+    const loop = (now) => {
+      // inerzia uguale a 60, 120 o 144 Hz: il passo dipende dal tempo trascorso
+      const dt = lastT ? Math.min(64, now - lastT) : 16.7;
+      lastT = now;
+      current += (target - current) * (1 - Math.pow(1 - EASE, dt / 16.7));
+      if (Math.abs(target - current) < 0.4) current = target;
+      lastSet = current;
+      window.scrollTo(0, current);
+      if (current !== target) requestAnimationFrame(loop);
+      else { running = false; lastT = 0; }
+    };
+    smoothTo = (y) => {
+      if (!running) current = window.scrollY;
+      target = clampY(y);
+      if (!running) { running = true; requestAnimationFrame(loop); }
+    };
+
+    // un elemento interno che può ancora scorrere in quella direzione si tiene la rotella
+    const canScrollInside = (el, dy) => {
+      for (; el && el !== document.body; el = el.parentElement) {
+        const st = getComputedStyle(el).overflowY;
+        if ((st === 'auto' || st === 'scroll') && el.scrollHeight > el.clientHeight) {
+          if (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return true;
+        }
+      }
+      return false;
+    };
+
+    window.addEventListener('wheel', (e) => {
+      if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (document.body.classList.contains('menu-open')) return;
+      let dy = e.deltaY;
+      if (e.deltaMode === 1) dy *= 40;
+      else if (e.deltaMode === 2) dy *= window.innerHeight;
+      if (e.target instanceof Element && canScrollInside(e.target, dy)) return;
+      e.preventDefault();
+      smoothTo((running ? target : window.scrollY) + dy);
+    }, { passive: false });
+
+    // tastiera: stessi passi del browser, ma con l'inerzia
+    window.addEventListener('keydown', (e) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      const t = e.target instanceof Element ? e.target : document.body;
+      if (t.closest('input, textarea, select, [contenteditable], .carousel__stage')) return;
+      const page = window.innerHeight * 0.85;
+      const base = running ? target : window.scrollY;
+      const map = {
+        ArrowDown: 110, ArrowUp: -110, PageDown: page, PageUp: -page,
+        ' ': e.shiftKey ? -page : page, Home: -Infinity, End: Infinity,
+      };
+      if (!(e.key in map)) return;
+      if (e.key === ' ' && t.closest('button, a')) return;
+      e.preventDefault();
+      const d = map[e.key];
+      smoothTo(d === Infinity ? maxScroll() : d === -Infinity ? 0 : base + d);
+    });
+
+    // barra di scorrimento trascinata o salti esterni: si riallinea senza combattere
+    window.addEventListener('scroll', () => {
+      if (Math.abs(window.scrollY - lastSet) > 3) {
+        current = target = window.scrollY;
+        lastSet = current;
+      }
+    }, { passive: true });
+  }
+
+  // link interni (#about, #contact…) con lo stesso scorrimento
+  if (smoothTo) {
+    $$('a[href^="#"]').forEach((a) => {
+      const id = a.getAttribute('href');
+      if (id.length < 2) return;
+      a.addEventListener('click', (e) => {
+        const el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        smoothTo(el.getBoundingClientRect().top + window.scrollY - offset);
+        history.replaceState(null, '', id);
+      });
+    });
+  }
+
+  /* ---------- Effetti legati allo scroll (hero + titoli) ---------- */
+  // Ogni frame calcolo quanto è avanzato ciascun elemento e lo passo al CSS
+  // come variabile da 0 a 1: scendendo l'animazione avanza, risalendo si riavvolge.
+  if (!reduceMotion) {
+    const hero = $('.hero');
+    const scrubs = $$('[data-scrub]').map((el) => {
+      const line = document.createElement('span');
+      line.className = 'scrub-line';
+      while (el.firstChild) line.appendChild(el.firstChild);
+      const mask = document.createElement('span');
+      mask.className = 'scrub-mask';
+      mask.appendChild(line);
+      el.appendChild(mask);
+      return el;
+    });
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const vh = window.innerHeight;
+      if (hero) hero.style.setProperty('--hp', clamp01(window.scrollY / (hero.offsetHeight * 0.85)).toFixed(3));
+      scrubs.forEach((el) => {
+        const top = el.getBoundingClientRect().top;
+        // parte quando il titolo entra dal basso, è completo a circa 2/3 dello schermo
+        const p = ease(clamp01((vh * 0.98 - top) / (vh * 0.32)));
+        el.style.setProperty('--p', p.toFixed(3));
+      });
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue, { passive: true });
+    update();
+  }
+
   /* ---------- Prestazioni: pausa delle animazioni fuori schermo ---------- */
   const offscreenObs = new IntersectionObserver((entries) => {
     entries.forEach((e) => e.target.classList.toggle('is-offscreen', !e.isIntersecting));

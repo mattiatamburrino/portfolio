@@ -1266,6 +1266,57 @@ html:not(.js) .skill__dots span::after {
   from { transform: scaleX(0); }
 }
 
+/* ==========================================================================
+   Scorrimento animato: effetti legati alla posizione dello scroll
+   ========================================================================== */
+/* con lo scorrimento morbido attivo, l'animazione la gestisce lo script */
+html.has-smooth {
+  scroll-behavior: auto;
+}
+
+/* Hero: mentre scendi il testo sale e sfuma, la foto scende e si rimpicciolisce
+   (solo su schermi larghi: su telefono testo e foto sono uno sopra l'altro) */
+@media (min-width: 961px) {
+  .hero__text {
+    translate: 0 calc(var(--hp, 0) * -90px);
+    opacity: calc(1 - var(--hp, 0) * 1.15);
+  }
+
+  .portrait {
+    translate: 0 calc(var(--hp, 0) * 70px);
+    scale: calc(1 - var(--hp, 0) * 0.1);
+    opacity: calc(1 - var(--hp, 0) * 0.9);
+  }
+}
+
+.scroll-hint {
+  opacity: calc(1 - var(--hp, 0) * 4);
+}
+
+/* Titoli: la riga sale da sotto una maschera ruotando, e torna giù se risali */
+.scrub-mask {
+  display: inline-block;
+  padding-block: 0.08em 0.14em;
+  margin-block: -0.08em -0.14em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.scrub-line {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  transform-origin: 0 100%;
+  translate: 0 calc((1 - var(--p, 1)) * 115%);
+  rotate: calc((1 - var(--p, 1)) * 7deg);
+  will-change: translate, rotate;
+}
+
+.section__title[data-scrub]::after {
+  transform-origin: left;
+  scale: var(--p, 1) 1;
+}
+
 /* Prestazioni: le animazioni infinite si fermano quando la sezione non è sullo schermo */
 .is-offscreen *,
 .is-offscreen *::before,
