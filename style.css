@@ -251,7 +251,6 @@ h4 {
 .social svg,
 .email__link svg,
 .focus__icon,
-.cert__icon svg,
 .cert__badge svg,
 .theme-toggle svg {
   fill: none;
@@ -514,20 +513,6 @@ h4 {
 .status__emoji {
   font-size: 1.05em;
   line-height: 1;
-}
-
-.status__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 var(--accent-glow); }
-  70% { box-shadow: 0 0 0 9px transparent; }
-  100% { box-shadow: 0 0 0 0 transparent; }
 }
 
 .hero__name {
@@ -897,6 +882,8 @@ h4 {
 .c-kw { color: #00ff67; }
 .c-ty { color: #67e8f9; }
 .c-st { color: #fcd77f; }
+/* mentre scrive il cursore resta acceso, poi torna a lampeggiare */
+.is-typing .code-caret { animation: none; opacity: 1; }
 .c-fn { color: #c4b5fd; }
 .c-cm { color: #6b8577; font-style: italic; }
 
@@ -917,43 +904,93 @@ h4 {
   inherits: false;
 }
 
-/* Carosello delle aree: frecce ai lati, una card per volta */
+/* Carosello delle aree: la card centrale è in primo piano,
+   quelle ai lati sono più piccole e sfocate */
 .carousel {
-  --per-view: 3;
+  --card-w: calc((100% - 2 * var(--gap)) / 3);
   --gap: 1.25rem;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   column-gap: 0.75rem;
-  margin-bottom: 3rem;
+  margin-bottom: 2.5rem;
 }
 
-.carousel__viewport {
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  padding-block: 10px;           /* spazio per il sollevamento della card */
+.carousel__stage {
+  position: relative;
+  display: grid;
+  padding-block: 12px;
+  overflow: hidden;
+  touch-action: pan-y;
   border-radius: var(--radius);
   outline-offset: 2px;
+  /* i bordi sfumano, così le card laterali "entrano" e "escono" morbide */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
 }
 
-.carousel__viewport::-webkit-scrollbar {
+.focus__item {
+  grid-area: 1 / 1;
+  justify-self: center;
+  width: var(--card-w);
+  padding: 1.6rem;
+  outline-offset: 4px;
+  --o: 0;
+  transform: translateX(calc(var(--o) * (100% + var(--gap)))) scale(0.9);
+  filter: blur(1.5px);
+  opacity: 0.72;
+  cursor: pointer;
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.6s,
+    opacity 0.6s,
+    border-color 0.4s,
+    box-shadow 0.5s;
+}
+
+.focus__item.is-center {
+  z-index: 2;
+  transform: translateX(0) scale(1);
+  filter: none;
+  opacity: 1;
+  cursor: default;
+  border-color: var(--border-strong);
+  box-shadow: 0 24px 50px -28px var(--accent-glow);
+}
+
+.focus__item.is-far {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.focus__item.no-anim {
+  transition: none;
+}
+
+/* senza JS: card in griglia, tutte nitide */
+html:not(.js) .carousel__stage {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--gap);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+html:not(.js) .focus__item {
+  grid-area: auto;
+  width: auto;
+  transform: none;
+  filter: none;
+  opacity: 1;
+}
+
+html:not(.js) .carousel__btn,
+html:not(.js) .carousel__dots {
   display: none;
 }
 
-.carousel__track {
-  display: flex;
-  gap: var(--gap);
-}
-
-.carousel .focus__item {
-  flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
-  scroll-snap-align: start;
-}
-
 .carousel__btn {
+  position: relative;
+  z-index: 3;
   display: grid;
   place-items: center;
   width: 44px;
@@ -1019,16 +1056,16 @@ h4 {
   inset: 0;
   background: var(--accent);
   transform-origin: left;
-  animation: dot-fill var(--interval, 6s) linear forwards;
+  animation: dot-fill var(--interval, 4s) linear forwards;
 }
 
-.carousel.is-paused .carousel__dot.is-active::after,
-.carousel.no-autoplay .carousel__dot.is-active::after {
+.carousel.is-paused .carousel__dot.is-active::after {
   animation-play-state: paused;
 }
 
 .carousel.no-autoplay .carousel__dot.is-active::after {
   animation: none;
+  transform: scaleX(1);
 }
 
 @keyframes dot-fill {
@@ -1036,13 +1073,7 @@ h4 {
   to { transform: scaleX(1); }
 }
 
-.focus__item {
-  padding: 1.6rem;
-  outline-offset: 4px;
-  transition: border-color 0.4s, transform 0.5s var(--ease), box-shadow 0.5s, opacity 0.8s var(--ease);
-}
-
-/* Bordo luminoso che ruota attorno alla card attiva */
+/* Bordo luminoso che ruota attorno alla card centrale */
 .focus__item::after {
   content: "";
   position: absolute;
@@ -1086,26 +1117,19 @@ h4 {
   font-size: 0.95rem;
 }
 
-.focus__item:hover {
-  z-index: 2;
-  border-color: var(--border-strong);
-  transform: translateY(-6px);
-  box-shadow: 0 24px 50px -28px var(--accent-glow);
-}
-
-.focus__item:hover::after {
+.focus__item.is-center::after {
   opacity: 1;
   animation: border-spin 3.2s linear infinite;
 }
 
-.focus__item:hover .focus__icon {
+.focus__item.is-center .focus__icon {
   transform: rotate(-10deg) scale(1.08);
   background: var(--accent);
   color: var(--on-accent);
   box-shadow: 0 0 22px -4px var(--accent-glow);
 }
 
-.focus__item:hover h3 {
+.focus__item.is-center h3 {
   background-size: 100% 2px;
 }
 
@@ -1194,6 +1218,7 @@ html:not(.js) .skill__dots span::after {
 
 /* Griglia ferma delle competenze */
 .skills-grid {
+  align-content: start;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 1rem;
@@ -1216,6 +1241,38 @@ html:not(.js) .skill__dots span::after {
   color: var(--accent-strong);
 }
 
+/* Griglia collegata alla card centrale del carosello */
+.skills-filtered .skill:not(.is-shown) {
+  display: none;
+}
+
+.skills-filtered .skill.is-shown {
+  animation: skill-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--n, 0) * 70ms);
+}
+
+@keyframes skill-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.96); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* le tacche ripartono a ogni cambio area */
+.skills-filtered .skill.is-shown .skill__dots span::after {
+  animation: dots-in 0.6s var(--ease) both;
+  animation-delay: calc(var(--n, 0) * 70ms + 0.3s);
+}
+
+@keyframes dots-in {
+  from { transform: scaleX(0); }
+}
+
+/* Prestazioni: le animazioni infinite si fermano quando la sezione non è sullo schermo */
+.is-offscreen *,
+.is-offscreen *::before,
+.is-offscreen *::after {
+  animation-play-state: paused !important;
+}
+
 /* Certificazioni */
 .cert {
   max-width: 52rem;
@@ -1231,20 +1288,6 @@ html:not(.js) .skill__dots span::after {
   align-items: center;
   gap: 1.25rem;
   margin-bottom: 1.25rem;
-}
-
-.cert__icon {
-  flex-shrink: 0;
-}
-
-.cert__icon svg {
-  width: 56px;
-  height: 56px;
-  padding: 13px;
-  border-radius: 14px;
-  background: var(--accent);
-  color: var(--on-accent);
-  box-shadow: 0 10px 30px -10px var(--accent-glow);
 }
 
 .cert__issuer {
@@ -1766,15 +1809,15 @@ html:not(.js) .skill__dots span::after {
   }
 
   .carousel {
-    --per-view: 2;
+    --card-w: 46%;
   }
 }
 
 @media (max-width: 720px) {
   .carousel {
-    --per-view: 1;
-    --gap: 1rem;
-    column-gap: 0.5rem;
+    --card-w: 80%;
+    --gap: 0.75rem;
+    column-gap: 0.4rem;
   }
 
   .carousel__btn {

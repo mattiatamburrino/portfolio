@@ -108,6 +108,54 @@
     setTimeout(tick, 2600);
   }
 
+  /* ---------- Codice che si scrive da solo (riquadro About) ---------- */
+  // Il codice con i colori resta nell'HTML (leggibile anche senza JS);
+  // qui lo svuoto e lo riscrivo carattere per carattere quando entra nello schermo.
+  const codeEl = $('.code-card__body code');
+  if (codeEl && !reduceMotion) {
+    const pre = codeEl.parentElement;
+    const caret = $('.code-caret', codeEl);
+    const walker = document.createTreeWalker(codeEl, NodeFilter.SHOW_TEXT);
+    const parts = [];
+    while (walker.nextNode()) parts.push({ node: walker.currentNode, text: walker.currentNode.textContent });
+
+    // misure fisse: il riquadro non cambia dimensione mentre si scrive
+    pre.style.minHeight = `${pre.offsetHeight}px`;
+    parts.forEach((p) => { p.node.textContent = ''; });
+    codeEl.classList.add('is-typing');
+
+    const type = () => {
+      let i = 0;
+      let j = 0;
+      const tick = () => {
+        if (i >= parts.length) {
+          codeEl.appendChild(caret);
+          codeEl.classList.remove('is-typing');
+          return;
+        }
+        const part = parts[i];
+        const ch = part.text[j];
+        part.node.textContent += ch ?? '';
+        part.node.parentNode.insertBefore(caret, part.node.nextSibling);
+        j++;
+        if (j >= part.text.length) { i++; j = 0; }
+        // ritmo "umano": a capo e punteggiatura un po' più lenti, spazi veloci
+        let delay = 16 + Math.random() * 22;
+        if (ch === '\n') delay = 90;
+        else if (ch === ' ') delay = 6;
+        else if (ch === ';' || ch === '{' || ch === '}') delay = 70;
+        setTimeout(tick, delay);
+      };
+      tick();
+    };
+
+    new IntersectionObserver((entries, obs) => {
+      if (!entries[0].isIntersecting) return;
+      obs.disconnect();
+      setTimeout(type, 350);
+    }, { threshold: 0.45 }).observe(pre);
+  }
+
   /* ---------- Contatori numerici ---------- */
   const counters = $$('[data-count]');
   const animateCount = (el) => {
@@ -145,100 +193,149 @@
     });
   }
 
-  /* ---------- Carosello delle aree ---------- */
+  /* ---------- Carosello delle aree + griglia collegata ---------- */
+  // La card al centro è quella attiva: sotto compaiono solo le sue competenze.
   // Avanza da solo ogni INTERVAL ms; si ferma con il mouse sopra, col focus dentro,
-  // quando non è visibile e con "riduci movimento". Frecce e pallini per muoversi a mano.
+  // quando non è visibile e con "riduci movimento".
   const carousel = $('.carousel');
   if (carousel) {
-    const INTERVAL = 6000;
-    const viewport = $('.carousel__viewport', carousel);
+    const INTERVAL = 4000;
+    const stage = $('.carousel__stage', carousel);
     const slides = $$('.focus__item', carousel);
     const dotsBox = $('.carousel__dots', carousel);
+    const grid = $('.skills-grid');
+    const skills = grid ? $$('.skill', grid) : [];
+    const n = slides.length;
+    let active = 0;
+    let prevOffsets = slides.map(() => 0);
     carousel.style.setProperty('--interval', `${INTERVAL}ms`);
 
-    const step = () => slides[1].offsetLeft - slides[0].offsetLeft;
-    const perView = () => Math.max(1, Math.round(viewport.clientWidth / step()));
-    const pages = () => slides.length - perView() + 1;
-    const current = () => Math.round(viewport.scrollLeft / step());
+    // posizione circolare rispetto al centro: -1 sinistra, 0 centro, 1 destra, 2/-2 nascosta
+    const offsetOf = (i) => {
+      let o = (i - active + n) % n;
+      if (o > n / 2) o -= n;
+      return o;
+    };
 
-    let dots = [];
-    const buildDots = () => {
-      dotsBox.innerHTML = '';
-      dots = Array.from({ length: pages() }, (_, i) => {
-        const d = document.createElement('button');
-        d.type = 'button';
-        d.className = 'carousel__dot';
-        d.addEventListener('click', () => { goTo(i); restart(); });
-        dotsBox.appendChild(d);
-        return d;
+    const dots = slides.map((_, i) => {
+      const d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'carousel__dot';
+      d.tabIndex = -1;
+      d.addEventListener('click', () => { goTo(i); });
+      dotsBox.appendChild(d);
+      return d;
+    });
+
+    // griglia: mostra solo le competenze dell'area centrale
+    if (grid) grid.classList.add('skills-filtered');
+    const fitGridHeight = () => {
+      if (!grid) return;
+      grid.style.minHeight = '';
+      let max = 0;
+      slides.forEach((sl) => {
+        skills.forEach((k) => k.classList.toggle('is-shown', k.dataset.area === sl.dataset.area));
+        max = Math.max(max, grid.offsetHeight);
       });
-      syncDots();
+      grid.style.minHeight = `${max}px`;
     };
-    const syncDots = () => {
-      const i = Math.min(current(), dots.length - 1);
-      dots.forEach((d, k) => {
-        // riavvia l'animazione di riempimento sul pallino attivo
-        if (k === i && !d.classList.contains('is-active')) {
-          d.classList.add('is-active');
-        } else if (k !== i) {
-          d.classList.remove('is-active');
+    const showSkills = (area) => {
+      if (!grid) return;
+      let k = 0;
+      skills.forEach((el) => {
+        const on = el.dataset.area === area;
+        el.classList.remove('is-shown');
+        if (on) el.style.setProperty('--n', k++);
+      });
+      void grid.offsetWidth; // riavvia l'animazione d'ingresso
+      skills.forEach((el) => el.classList.toggle('is-shown', el.dataset.area === area));
+    };
+
+    const render = () => {
+      slides.forEach((sl, i) => {
+        const o = offsetOf(i);
+        const far = Math.abs(o) > 1;
+        // una card che fa il "giro" dall'altro lato si sposta senza attraversare lo schermo
+        if (Math.abs(o - prevOffsets[i]) > 1) {
+          sl.classList.add('no-anim');
+          sl.style.setProperty('--o', o > 0 ? o + 1 : o - 1);
+          void sl.offsetWidth;
+          sl.classList.remove('no-anim');
         }
+        sl.style.setProperty('--o', o);
+        sl.classList.toggle('is-center', o === 0);
+        sl.classList.toggle('is-far', far);
+        sl.setAttribute('aria-hidden', String(o !== 0));
+        prevOffsets[i] = o;
       });
-    };
-    const goTo = (i) => {
-      const n = pages();
-      const target = ((i % n) + n) % n; // dall'ultima torna alla prima
-      viewport.scrollTo({ left: target * step(), behavior: reduceMotion ? 'auto' : 'smooth' });
-      // il pallino cambia subito, senza aspettare la fine dello scorrimento
-      dots.forEach((d, k) => d.classList.toggle('is-active', k === target));
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === active));
+      showSkills(slides[active].dataset.area);
     };
 
     let timer = null;
     let paused = false;
     let visible = false;
-    const stop = () => { clearTimeout(timer); timer = null; };
-    const restart = () => {
-      stop();
-      // riavvia il riempimento del pallino attivo
-      dots.forEach((d) => d.classList.remove('is-active'));
-      requestAnimationFrame(syncDots);
+    const schedule = () => {
+      clearTimeout(timer);
+      // riavvia il riempimento del pallino
+      const d = dots[active];
+      d.classList.remove('is-active'); void d.offsetWidth; d.classList.add('is-active');
       if (reduceMotion || paused || !visible || document.hidden) return;
-      timer = setTimeout(() => { goTo(current() + 1); }, INTERVAL);
+      timer = setTimeout(() => goTo(active + 1), INTERVAL);
     };
-    const setPaused = (v) => { paused = v; carousel.classList.toggle('is-paused', v); if (!v) restart(); else stop(); };
+    const goTo = (i) => {
+      active = ((i % n) + n) % n;
+      render();
+      schedule();
+    };
+    const setPaused = (v) => {
+      paused = v;
+      carousel.classList.toggle('is-paused', v);
+      if (v) clearTimeout(timer); else schedule();
+    };
 
     if (reduceMotion) carousel.classList.add('no-autoplay');
+    $('.carousel__btn--prev', carousel).addEventListener('click', () => goTo(active - 1));
+    $('.carousel__btn--next', carousel).addEventListener('click', () => goTo(active + 1));
+    slides.forEach((sl, i) => sl.addEventListener('click', () => { if (i !== active) goTo(i); }));
+    stage.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(active - 1); }
+    });
 
-    $('.carousel__btn--prev', carousel).addEventListener('click', () => { goTo(current() - 1); });
-    $('.carousel__btn--next', carousel).addEventListener('click', () => { goTo(current() + 1); });
-
-    // a scorrimento finito (frecce, swipe, timer) aggiorna i pallini e riparte il conto
-    let scrollEnd;
-    viewport.addEventListener('scroll', () => {
-      clearTimeout(scrollEnd);
-      scrollEnd = setTimeout(restart, 120);
-    }, { passive: true });
+    // swipe su touch
+    let startX = null;
+    stage.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+    stage.addEventListener('pointerup', (e) => {
+      if (startX === null) return;
+      const dx = e.clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 40) goTo(active + (dx < 0 ? 1 : -1));
+    });
 
     carousel.addEventListener('mouseenter', () => setPaused(true));
     carousel.addEventListener('mouseleave', () => setPaused(false));
     carousel.addEventListener('focusin', () => setPaused(true));
     carousel.addEventListener('focusout', (e) => { if (!carousel.contains(e.relatedTarget)) setPaused(false); });
-    viewport.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current() + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current() - 1); }
-    });
-    document.addEventListener('visibilitychange', restart);
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; restart(); }, { threshold: 0.4 })
+    document.addEventListener('visibilitychange', schedule);
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }, { threshold: 0.3 })
       .observe(carousel);
 
     let resizeT;
     window.addEventListener('resize', () => {
       clearTimeout(resizeT);
-      resizeT = setTimeout(() => { buildDots(); goTo(Math.min(current(), pages() - 1)); }, 150);
+      resizeT = setTimeout(() => { fitGridHeight(); showSkills(slides[active].dataset.area); }, 150);
     }, { passive: true });
 
-    buildDots();
+    fitGridHeight();
+    render();
   }
+
+  /* ---------- Prestazioni: pausa delle animazioni fuori schermo ---------- */
+  const offscreenObs = new IntersectionObserver((entries) => {
+    entries.forEach((e) => e.target.classList.toggle('is-offscreen', !e.isIntersecting));
+  }, { rootMargin: '100px 0px' });
+  $$('main > section').forEach((sec) => offscreenObs.observe(sec));
 
   /* ---------- Copia email + notifica ---------- */
   const toast = $('.toast');
