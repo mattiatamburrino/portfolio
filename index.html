@@ -88,7 +88,7 @@
       <!-- Hero -->
       <section class="hero container" id="top">
         <div class="hero__text">
-          <p class="status intro" style="--i:0"><span class="status__dot" aria-hidden="true"></span>Open to internships &amp; collaborations</p>
+          <p class="status intro" style="--i:0"><span class="status__emoji" aria-hidden="true">🎓</span>Studying at university</p>
           <h1 class="hero__name intro" style="--i:1">Mattia Tamburrino</h1>
           <p class="hero__role intro" style="--i:2">
             <span class="typed" data-words='["Software &amp; Web", "Java &amp; SQL", "Front-end", "AI-assisted"]'>Software &amp; Web</span><span class="caret" aria-hidden="true"></span>
@@ -143,45 +143,48 @@
         <h2 class="section__title reveal"><span class="section__num">01.</span> About</h2>
         <div class="about">
           <div class="about__text reveal">
+            <p class="about__hello">Hi, I'm Mattia<span class="accent">.</span></p>
             <p>
-              I'm <strong>Mattia Tamburrino</strong>, an Italian student passionate about computer science.
-              I started with web development and moved into software with <strong>Java</strong> and
-              <strong>C++</strong> and data management with <strong>SQL</strong>.
+              I got into programming in high school, building my first web pages,
+              and I haven't stopped since. Today I study at university, where I'm
+              going deeper into <strong>Java</strong> and the fundamentals of software design.
             </p>
             <p>
-              I'm currently studying Programming at the <strong>University of Florence (UNIFI)</strong>
-              and hold the <strong>Google AI Professional Certificate</strong>.
+              What I enjoy most is understanding how things work under the hood:
+              the logic behind an app, the structure of a database, the small details
+              that make an interface feel clear and easy to use.
             </p>
             <p>
-              I'm looking for <strong>internships and collaborations</strong> to put what I learn
-              into practice on real projects.
+              I'm now looking for an <strong>internship</strong> where I can learn from
+              experienced developers and contribute to real projects.
             </p>
             <ul class="facts">
               <li><span class="facts__label">Education</span>ITIS Leonardo da Vinci → UNIFI</li>
-              <li><span class="facts__label">Focus</span>Java · SQL · Web · AI</li>
-              <li><span class="facts__label">Location</span>Italy</li>
+              <li><span class="facts__label">Focus</span>Java · SQL · Web</li>
+              <li><span class="facts__label">Based in</span>Italy</li>
             </ul>
           </div>
           <div class="about__code reveal" style="--delay:120ms" aria-hidden="true">
             <div class="code-card">
               <div class="code-card__bar">
                 <span></span><span></span><span></span>
-                <p>Developer.java</p>
+                <p>Mattia.java</p>
               </div>
-<pre class="code-card__body"><code><span class="c-kw">public class</span> <span class="c-ty">Developer</span> {
-  <span class="c-ty">String</span> name = <span class="c-st">"Mattia Tamburrino"</span>;
-  <span class="c-ty">String</span> role = <span class="c-st">"Software &amp; Web"</span>;
+<pre class="code-card__body"><code><span class="c-kw">public class</span> <span class="c-ty">Mattia</span> <span class="c-kw">extends</span> <span class="c-ty">Student</span> {
 
+  <span class="c-cm">// confident with</span>
   <span class="c-ty">String</span>[] stack = {
-    <span class="c-st">"Java"</span>, <span class="c-st">"SQL"</span>, <span class="c-st">"HTML"</span>, <span class="c-st">"CSS"</span>
+    <span class="c-st">"Java"</span>, <span class="c-st">"SQL"</span>, <span class="c-st">"HTML"</span>, <span class="c-st">"CSS"</span>, <span class="c-st">"JavaScript"</span>
   };
-  <span class="c-ty">String</span>[] learning = {
-    <span class="c-st">"C++"</span>, <span class="c-st">"Python"</span>, <span class="c-st">"JavaScript"</span>
-  };
-  <span class="c-ty">String</span>[] tools = { <span class="c-st">"Git"</span>, <span class="c-st">"GitHub"</span> };
-  <span class="c-ty">String</span> certificate = <span class="c-st">"Google AI"</span>;
 
-  <span class="c-kw">boolean</span> available = <span class="c-kw">true</span>;
+  <span class="c-cm">// getting better every week</span>
+  <span class="c-ty">String</span>[] improving = {
+    <span class="c-st">"C++"</span>, <span class="c-st">"Python"</span>, <span class="c-st">"Linux"</span>
+  };
+
+  <span class="c-kw">boolean</span> <span class="c-fn">isOpenToInternships</span>() {
+    <span class="c-kw">return true</span>;
+  }
 }<span class="code-caret"></span></code></pre>
             </div>
           </div>

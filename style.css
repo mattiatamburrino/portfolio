@@ -511,6 +511,11 @@ h4 {
   font-weight: 500;
 }
 
+.status__emoji {
+  font-size: 1.05em;
+  line-height: 1;
+}
+
 .status__dot {
   width: 8px;
   height: 8px;
@@ -810,6 +815,16 @@ h4 {
   color: var(--text-muted);
 }
 
+.about__text .about__hello {
+  margin-bottom: 1.1rem;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
 .facts {
   display: flex;
   flex-wrap: wrap;
@@ -882,6 +897,8 @@ h4 {
 .c-kw { color: #00ff67; }
 .c-ty { color: #67e8f9; }
 .c-st { color: #fcd77f; }
+.c-fn { color: #c4b5fd; }
+.c-cm { color: #6b8577; font-style: italic; }
 
 .code-caret {
   display: inline-block;
