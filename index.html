@@ -192,146 +192,145 @@
       <section class="section container" id="skills">
         <h2 class="section__title reveal"><span class="section__num">02.</span> Skills</h2>
 
-        <div class="focus">
-          <article class="focus__item spot reveal">
-            <svg class="focus__icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            <h3>Programming</h3>
-            <p>Object-oriented Java, algorithms in C++, Python scripting and version control with Git.</p>
-          </article>
-          <article class="focus__item spot reveal" style="--delay:100ms">
-            <svg class="focus__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            <h3>Web Development</h3>
-            <p>Responsive, accessible pages with semantic HTML, modern CSS and JavaScript.</p>
-          </article>
-          <article class="focus__item spot reveal" style="--delay:200ms">
-            <svg class="focus__icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-            <h3>Databases &amp; AI</h3>
-            <p>Database design and querying with SQL, plus professional use of generative AI.</p>
-          </article>
-          <article class="focus__item spot reveal" style="--delay:300ms">
-            <svg class="focus__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10"/><path d="m8 9 2 2-2 2"/><path d="M12 13h4"/></svg>
-            <h3>Operating Systems</h3>
-            <p>Advanced on Windows 10/11, getting started with Linux Ubuntu.</p>
-          </article>
+        <div class="carousel reveal" aria-roledescription="carousel" aria-label="Areas of expertise">
+          <button class="carousel__btn carousel__btn--prev" type="button" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <div class="carousel__viewport" tabindex="0">
+            <div class="carousel__track">
+              <article class="focus__item spot" role="group" aria-roledescription="slide" aria-label="1 of 4">
+                <svg class="focus__icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                <h3>Programming</h3>
+                <p>Object-oriented Java, algorithms in C++, Python scripting and version control with Git.</p>
+              </article>
+              <article class="focus__item spot" role="group" aria-roledescription="slide" aria-label="2 of 4">
+                <svg class="focus__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                <h3>Web Development</h3>
+                <p>Responsive, accessible pages with semantic HTML, modern CSS and JavaScript.</p>
+              </article>
+              <article class="focus__item spot" role="group" aria-roledescription="slide" aria-label="3 of 4">
+                <svg class="focus__icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                <h3>Databases &amp; AI</h3>
+                <p>Database design and querying with SQL, plus professional use of generative AI.</p>
+              </article>
+              <article class="focus__item spot" role="group" aria-roledescription="slide" aria-label="4 of 4">
+                <svg class="focus__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10"/><path d="m8 9 2 2-2 2"/><path d="M12 13h4"/></svg>
+                <h3>Operating Systems</h3>
+                <p>Advanced on Windows 10/11, getting started with Linux Ubuntu.</p>
+              </article>
+            </div>
+          </div>
+          <button class="carousel__btn carousel__btn--next" type="button" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+          <div class="carousel__dots" aria-hidden="true"></div>
         </div>
 
-        <div class="marquee reveal">
-          <div class="marquee__row" style="--dur:46s">
-            <ul class="marquee__track" aria-label="Languages">
-              <li class="skill" data-level="3">
-                <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 64 64"><path d="M27 4c-5 6 5 9 0 16M36 2c-5 7 5 10 0 18" fill="none" stroke="#E76F00" stroke-width="3.5" stroke-linecap="round"/><path fill="#5382A1" d="M12 25h34v7c0 9.4-7.6 17-17 17s-17-7.6-17-17z"/><path d="M46 29h3a6.5 6.5 0 0 1 0 13h-5" fill="none" stroke="#5382A1" stroke-width="3.5"/><path d="M6 56h46" stroke="#5382A1" stroke-width="4" stroke-linecap="round"/></svg>
-                <div>
-                  <h3 class="skill__name">Java</h3>
-                  <p class="skill__level">Advanced</p>
-                  <div class="skill__dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <p class="skill__meta">ITIS · now at UNIFI</p>
-                </div>
-              </li>
-              <li class="skill" data-level="2">
-                <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 256 288"><path fill="#649AD2" d="M255.987 84.59c-.002-4.837-1.037-9.112-3.13-12.781c-2.054-3.608-5.133-6.632-9.261-9.023c-34.08-19.651-68.195-39.242-102.264-58.913c-9.185-5.303-18.09-5.11-27.208.27c-13.565 8-81.48 46.91-101.719 58.632C4.071 67.6.015 74.984.013 84.58C0 124.101.013 163.62 0 203.141c0 4.73.993 8.923 2.993 12.537c2.056 3.717 5.177 6.824 9.401 9.269c20.24 11.722 88.164 50.63 101.726 58.631c9.121 5.382 18.027 5.575 27.215.27c34.07-19.672 68.186-39.262 102.272-58.913c4.224-2.444 7.345-5.553 9.401-9.267c1.997-3.614 2.992-7.806 2.992-12.539c0 0 0-79.018-.013-118.539"/><path fill="#004482" d="m128.392 143.476l-125.4 72.202c2.057 3.717 5.178 6.824 9.402 9.269c20.24 11.722 88.164 50.63 101.726 58.631c9.121 5.382 18.027 5.575 27.215.27c34.07-19.672 68.186-39.262 102.272-58.913c4.224-2.444 7.345-5.553 9.401-9.267z"/><path fill="#1A4674" d="M91.25 164.863c7.297 12.738 21.014 21.33 36.75 21.33c15.833 0 29.628-8.7 36.888-21.576l-36.496-21.141z"/><path fill="#01589C" d="M255.987 84.59c-.002-4.837-1.037-9.112-3.13-12.781l-124.465 71.667l124.616 72.192c1.997-3.614 2.99-7.806 2.992-12.539c0 0 0-79.018-.013-118.539"/><path fill="#FFF" d="M249.135 148.636h-9.738v9.74h-9.74v-9.74h-9.737V138.9h9.737v-9.738h9.74v9.738h9.738zM128 58.847c31.135 0 58.358 16.74 73.17 41.709l.444.759l-37.001 21.307c-7.333-12.609-20.978-21.094-36.613-21.094c-23.38 0-42.333 18.953-42.333 42.332a42.13 42.13 0 0 0 5.583 21.003c7.297 12.738 21.014 21.33 36.75 21.33c15.659 0 29.325-8.510 36.647-21.153l.241-.423l36.947 21.406c-14.65 25.597-42.228 42.851-73.835 42.851c-31.549 0-59.084-17.185-73.754-42.707c-7.162-12.459-11.26-26.904-11.26-42.307c0-46.950 38.061-85.013 85.014-85.013m75.865 70.314v9.738h9.737v9.737h-9.737v9.740h-9.738v-9.740h-9.738V138.900h9.738v-9.738z"/></svg>
-                <div>
-                  <h3 class="skill__name">C++</h3>
-                  <p class="skill__level">Intermediate</p>
-                  <div class="skill__dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <p class="skill__meta">ITIS Leonardo da Vinci</p>
-                </div>
-              </li>
-              <li class="skill" data-level="1">
-                <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 256 255"><defs><linearGradient id="py-a" x1="12.959%" x2="79.639%" y1="12.039%" y2="78.201%"><stop offset="0%" stop-color="#387EB8"/><stop offset="100%" stop-color="#366994"/></linearGradient><linearGradient id="py-b" x1="19.128%" x2="90.742%" y1="20.579%" y2="88.429%"><stop offset="0%" stop-color="#FFE052"/><stop offset="100%" stop-color="#FFC331"/></linearGradient></defs><path fill="url(#py-a)" d="M126.916.072c-64.832 0-60.784 28.115-60.784 28.115l.072 29.128h61.868v8.745H41.631S.145 61.355.145 126.77c0 65.417 36.21 63.097 36.21 63.097h21.61v-30.356s-1.165-36.21 35.632-36.21h61.362s34.475.557 34.475-33.319V33.97S194.670.072 126.916.072M92.802 19.660a11.12 11.12 0 0 1 11.130 11.130a11.12 11.12 0 0 1-11.130 11.130a11.12 11.12 0 0 1-11.130-11.130a11.12 11.12 0 0 1 11.130-11.130"/><path fill="url(#py-b)" d="M128.757 254.126c64.832 0 60.784-28.115 60.784-28.115l-.072-29.127H127.600v-8.745h86.441s41.486 4.705 41.486-60.712c0-65.416-36.210-63.096-36.210-63.096h-21.610v30.355s1.165 36.210-35.632 36.210h-61.362s-34.475-.557-34.475 33.320v56.013s-5.235 33.897 62.518 33.897m34.114-19.586a11.12 11.12 0 0 1-11.130-11.130a11.12 11.12 0 0 1 11.130-11.131a11.12 11.12 0 0 1 11.130 11.130a11.12 11.12 0 0 1-11.130 11.130"/></svg>
-                <div>
-                  <h3 class="skill__name">Python</h3>
-                  <p class="skill__level">Beginner</p>
-                  <div class="skill__dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <p class="skill__meta">Self-taught</p>
-                </div>
-              </li>
-              <li class="skill" data-level="3">
-                <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 256 361"><path fill="#E44D26" d="m255.555 70.766l-23.241 260.36l-104.47 28.962l-104.182-28.922L.445 70.766z"/><path fill="#F16529" d="m128 337.95l84.417-23.403l19.86-222.49H128z"/><path fill="#EBEBEB" d="M82.82 155.932H128v-31.937H47.917l.764 8.568l7.85 88.01H128v-31.937H85.739zm7.198 80.61h-32.06l4.474 50.146l65.421 18.16l.147-.04V271.58l-.14.037l-35.568-9.604z"/><path fill="currentColor" d="M24.18 0h16.23v16.035h14.847V0h16.231v48.558h-16.23v-16.26H40.411v16.26h-16.23V0zm68.65 16.103H78.544V0h44.814v16.103h-14.295v32.455h-16.23V16.103zM130.47 0h16.923l10.41 17.062L168.203 0h16.93v48.558h-16.164V24.49l-11.166 17.265h-.28L146.35 24.49v24.068h-15.88zm62.74 0h16.235v32.508h22.824v16.05h-39.06z"/><path fill="#FFF" d="M127.89 220.573h39.327l-3.708 41.42l-35.62 9.614v33.226l65.473-18.145l.48-5.396l7.506-84.08l.779-8.576H127.89zm0-64.719v.078h77.143l.64-7.178l1.456-16.191l.763-8.568H127.89z"/></svg>
-                <div>
-                  <h3 class="skill__name">HTML</h3>
-                  <p class="skill__level">Advanced</p>
-                  <div class="skill__dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <p class="skill__meta">ITIS Leonardo da Vinci</p>
-                </div>
-              </li>
-              <li class="skill" data-level="3">
-                <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 256 361"><path fill="#264DE4" d="M127.844 360.088L23.662 331.166L.445 70.766h255.11l-23.241 260.36z"/><path fill="#2965F1" d="m212.417 314.547l19.86-222.49H128V337.95z"/><path fill="#EBEBEB" d="m53.669 188.636l2.862 31.937H128v-31.937zm-5.752-64.641l2.903 31.937H128v-31.937zM128 271.58l-.14.037l-35.568-9.604l-2.274-25.471h-32.06l4.474 50.146l65.421 18.16l.147-.04z"/><path fill="currentColor" d="M60.484 0h38.68v16.176H76.66v16.176h22.506v16.175H60.484zm46.417 0h38.681v14.066h-22.505v2.813h22.505v32.352h-38.68V34.46h22.505v-2.813H106.9zm46.418 0H192v14.066h-22.505v2.813H192v32.352h-38.681V34.46h22.505v-2.813H153.32z"/><path fill="#FFF" d="m202.127 188.636l5.765-64.641H127.89v31.937h45.002l-2.906 32.704H127.89v31.937h39.327l-3.708 41.42l-35.62 9.614v33.226l65.473-18.145l.48-5.396l7.506-84.08z"/></svg>
-                <div>
-                  <h3 class="skill__name">CSS</h3>
-                  <p class="skill__level">Advanced</p>
-                  <div class="skill__dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <p class="skill__meta">ITIS Leonardo da Vinci</p>
-                </div>
-              </li>
-              <li class="skill" data-level="3">
-                <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 256 256"><path fill="#F7DF1E" d="M0 0h256v256H0z"/><path d="m67.312 213.932l19.590-11.856c3.780 6.701 7.218 12.371 15.465 12.371c7.905 0 12.890-3.092 12.890-15.120v-81.798h24.057v82.138c0 24.917-14.606 36.259-35.916 36.259c-19.245 0-30.416-9.967-36.087-21.996m85.070-2.576l19.588-11.341c5.157 8.421 11.859 14.607 23.715 14.607c9.969 0 16.325-4.984 16.325-11.858c0-8.248-6.530-11.170-17.528-15.980l-6.013-2.580c-17.357-7.387-28.870-16.667-28.870-36.257c0-18.044 13.747-31.792 35.228-31.792c15.294 0 26.292 5.328 34.196 19.247l-18.732 12.030c-4.125-7.389-8.591-10.310-15.465-10.310c-7.046 0-11.514 4.468-11.514 10.310c0 7.217 4.468 10.140 14.778 14.608l6.014 2.577c20.450 8.765 31.963 17.700 31.963 37.804c0 21.654-17.012 33.510-39.867 33.510c-22.339 0-36.774-10.654-43.819-24.574"/></svg>
-                <div>
-                  <h3 class="skill__name">JavaScript</h3>
-                  <p class="skill__level">Advanced</p>
-                  <div class="skill__dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <p class="skill__meta">ITIS Leonardo da Vinci</p>
-                </div>
-              </li>
-              <li class="skill" data-level="2">
-                <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 64 64"><path fill="#1F6FB2" d="M10 14v36c0 5 9.8 9 22 9s22-4 22-9V14z"/><path fill="#2E8BD8" d="M10 14v12c0 5 9.8 9 22 9s22-4 22-9V14zM10 32v6c0 5 9.8 9 22 9s22-4 22-9v-6c0 5-9.8 9-22 9s-22-4-22-9z"/><ellipse cx="32" cy="14" rx="22" ry="9" fill="#5FB0F0"/><text x="32" y="53" fill="#fff" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">SQL</text></svg>
-                <div>
-                  <h3 class="skill__name">SQL</h3>
-                  <p class="skill__level">Intermediate</p>
-                  <div class="skill__dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <p class="skill__meta">ITIS Leonardo da Vinci</p>
-                </div>
-              </li>
-            </ul>
-          </div>
-          <div class="marquee__row marquee__row--reverse" style="--dur:40s">
-            <ul class="marquee__track" aria-label="Tools, systems and AI">
-              <li class="skill" data-level="2">
-                <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24"><path fill="#F05032" d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 1 1-1.103 1.038l-2.48-2.48v6.53a1.838 1.838 0 1 1-1.512-.054V8.835a1.838 1.838 0 0 1-.998-2.41L7.636 3.7.45 10.881a1.55 1.55 0 0 0 0 2.189l10.48 10.477a1.55 1.55 0 0 0 2.186 0l10.43-10.43a1.55 1.55 0 0 0 0-2.187"/></svg>
-                <div>
-                  <h3 class="skill__name">Git</h3>
-                  <p class="skill__level">Intermediate</p>
-                  <div class="skill__dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <p class="skill__meta">Self-taught</p>
-                </div>
-              </li>
-              <li class="skill" data-level="2">
-                <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                <div>
-                  <h3 class="skill__name">GitHub</h3>
-                  <p class="skill__level">Intermediate</p>
-                  <div class="skill__dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <p class="skill__meta">Self-taught</p>
-                </div>
-              </li>
-              <li class="skill" data-level="3">
-                <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24"><path fill="#0078D4" d="M1 1h10.4v10.4H1zM12.6 1H23v10.4H12.6zM1 12.6h10.4V23H1zM12.6 12.6H23V23H12.6z"/></svg>
-                <div>
-                  <h3 class="skill__name">Windows 10/11</h3>
-                  <p class="skill__level">Advanced</p>
-                  <div class="skill__dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <p class="skill__meta">Operating system</p>
-                </div>
-              </li>
-              <li class="skill" data-level="1">
-                <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#E95420"/><circle cx="12" cy="12" r="5.4" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="15.6" cy="5.8" r="2.3" fill="#fff" stroke="#E95420" stroke-width="1.1"/><circle cx="15.6" cy="18.2" r="2.3" fill="#fff" stroke="#E95420" stroke-width="1.1"/><circle cx="4.9" cy="12" r="2.3" fill="#fff" stroke="#E95420" stroke-width="1.1"/></svg>
-                <div>
-                  <h3 class="skill__name">Linux Ubuntu</h3>
-                  <p class="skill__level">Beginner</p>
-                  <div class="skill__dots" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <p class="skill__meta">Operating system</p>
-                </div>
-              </li>
-              <li class="skill">
-                <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24"><defs><linearGradient id="gem-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285F4"/><stop offset=".55" stop-color="#9B72CB"/><stop offset="1" stop-color="#D96570"/></linearGradient></defs><path fill="url(#gem-grad)" d="M12 0c.6 6.3 5.7 11.4 12 12-6.3.6-11.4 5.7-12 12-.6-6.3-5.7-11.4-12-12C6.3 11.4 11.4 6.3 12 0z"/></svg>
-                <div>
-                  <h3 class="skill__name">Generative AI</h3>
-                  <p class="skill__level">Certified</p>
-                  <p class="skill__meta">Google AI Professional</p>
-                </div>
-              </li>
-            </ul>
-          </div>
-        </div>
+        <ul class="skills-grid reveal" aria-label="Skills">
+          <li class="skill" data-level="3">
+              <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 64 64"><path d="M27 4c-5 6 5 9 0 16M36 2c-5 7 5 10 0 18" fill="none" stroke="#E76F00" stroke-width="3.5" stroke-linecap="round"/><path fill="#5382A1" d="M12 25h34v7c0 9.4-7.6 17-17 17s-17-7.6-17-17z"/><path d="M46 29h3a6.5 6.5 0 0 1 0 13h-5" fill="none" stroke="#5382A1" stroke-width="3.5"/><path d="M6 56h46" stroke="#5382A1" stroke-width="4" stroke-linecap="round"/></svg>
+              <div>
+                <h3 class="skill__name">Java</h3>
+                <p class="skill__level">Advanced</p>
+                <div class="skill__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <p class="skill__meta">ITIS · now at UNIFI</p>
+              </div>
+            </li>
+          <li class="skill" data-level="2">
+              <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 256 288"><path fill="#649AD2" d="M255.987 84.59c-.002-4.837-1.037-9.112-3.13-12.781c-2.054-3.608-5.133-6.632-9.261-9.023c-34.08-19.651-68.195-39.242-102.264-58.913c-9.185-5.303-18.09-5.11-27.208.27c-13.565 8-81.48 46.91-101.719 58.632C4.071 67.6.015 74.984.013 84.58C0 124.101.013 163.62 0 203.141c0 4.73.993 8.923 2.993 12.537c2.056 3.717 5.177 6.824 9.401 9.269c20.24 11.722 88.164 50.63 101.726 58.631c9.121 5.382 18.027 5.575 27.215.27c34.07-19.672 68.186-39.262 102.272-58.913c4.224-2.444 7.345-5.553 9.401-9.267c1.997-3.614 2.992-7.806 2.992-12.539c0 0 0-79.018-.013-118.539"/><path fill="#004482" d="m128.392 143.476l-125.4 72.202c2.057 3.717 5.178 6.824 9.402 9.269c20.24 11.722 88.164 50.63 101.726 58.631c9.121 5.382 18.027 5.575 27.215.27c34.07-19.672 68.186-39.262 102.272-58.913c4.224-2.444 7.345-5.553 9.401-9.267z"/><path fill="#1A4674" d="M91.25 164.863c7.297 12.738 21.014 21.33 36.75 21.33c15.833 0 29.628-8.7 36.888-21.576l-36.496-21.141z"/><path fill="#01589C" d="M255.987 84.59c-.002-4.837-1.037-9.112-3.13-12.781l-124.465 71.667l124.616 72.192c1.997-3.614 2.99-7.806 2.992-12.539c0 0 0-79.018-.013-118.539"/><path fill="#FFF" d="M249.135 148.636h-9.738v9.74h-9.74v-9.74h-9.737V138.9h9.737v-9.738h9.74v9.738h9.738zM128 58.847c31.135 0 58.358 16.74 73.17 41.709l.444.759l-37.001 21.307c-7.333-12.609-20.978-21.094-36.613-21.094c-23.38 0-42.333 18.953-42.333 42.332a42.13 42.13 0 0 0 5.583 21.003c7.297 12.738 21.014 21.33 36.75 21.33c15.659 0 29.325-8.510 36.647-21.153l.241-.423l36.947 21.406c-14.65 25.597-42.228 42.851-73.835 42.851c-31.549 0-59.084-17.185-73.754-42.707c-7.162-12.459-11.26-26.904-11.26-42.307c0-46.950 38.061-85.013 85.014-85.013m75.865 70.314v9.738h9.737v9.737h-9.737v9.740h-9.738v-9.740h-9.738V138.900h9.738v-9.738z"/></svg>
+              <div>
+                <h3 class="skill__name">C++</h3>
+                <p class="skill__level">Intermediate</p>
+                <div class="skill__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <p class="skill__meta">ITIS Leonardo da Vinci</p>
+              </div>
+            </li>
+          <li class="skill" data-level="1">
+              <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 256 255"><defs><linearGradient id="py-a" x1="12.959%" x2="79.639%" y1="12.039%" y2="78.201%"><stop offset="0%" stop-color="#387EB8"/><stop offset="100%" stop-color="#366994"/></linearGradient><linearGradient id="py-b" x1="19.128%" x2="90.742%" y1="20.579%" y2="88.429%"><stop offset="0%" stop-color="#FFE052"/><stop offset="100%" stop-color="#FFC331"/></linearGradient></defs><path fill="url(#py-a)" d="M126.916.072c-64.832 0-60.784 28.115-60.784 28.115l.072 29.128h61.868v8.745H41.631S.145 61.355.145 126.77c0 65.417 36.21 63.097 36.21 63.097h21.61v-30.356s-1.165-36.21 35.632-36.21h61.362s34.475.557 34.475-33.319V33.97S194.670.072 126.916.072M92.802 19.660a11.12 11.12 0 0 1 11.130 11.130a11.12 11.12 0 0 1-11.130 11.130a11.12 11.12 0 0 1-11.130-11.130a11.12 11.12 0 0 1 11.130-11.130"/><path fill="url(#py-b)" d="M128.757 254.126c64.832 0 60.784-28.115 60.784-28.115l-.072-29.127H127.600v-8.745h86.441s41.486 4.705 41.486-60.712c0-65.416-36.210-63.096-36.210-63.096h-21.610v30.355s1.165 36.210-35.632 36.210h-61.362s-34.475-.557-34.475 33.320v56.013s-5.235 33.897 62.518 33.897m34.114-19.586a11.12 11.12 0 0 1-11.130-11.130a11.12 11.12 0 0 1 11.130-11.131a11.12 11.12 0 0 1 11.130 11.130a11.12 11.12 0 0 1-11.130 11.130"/></svg>
+              <div>
+                <h3 class="skill__name">Python</h3>
+                <p class="skill__level">Beginner</p>
+                <div class="skill__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <p class="skill__meta">Self-taught</p>
+              </div>
+            </li>
+          <li class="skill" data-level="3">
+              <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 256 361"><path fill="#E44D26" d="m255.555 70.766l-23.241 260.36l-104.47 28.962l-104.182-28.922L.445 70.766z"/><path fill="#F16529" d="m128 337.95l84.417-23.403l19.86-222.49H128z"/><path fill="#EBEBEB" d="M82.82 155.932H128v-31.937H47.917l.764 8.568l7.85 88.01H128v-31.937H85.739zm7.198 80.61h-32.06l4.474 50.146l65.421 18.16l.147-.04V271.58l-.14.037l-35.568-9.604z"/><path fill="currentColor" d="M24.18 0h16.23v16.035h14.847V0h16.231v48.558h-16.23v-16.26H40.411v16.26h-16.23V0zm68.65 16.103H78.544V0h44.814v16.103h-14.295v32.455h-16.23V16.103zM130.47 0h16.923l10.41 17.062L168.203 0h16.93v48.558h-16.164V24.49l-11.166 17.265h-.28L146.35 24.49v24.068h-15.88zm62.74 0h16.235v32.508h22.824v16.05h-39.06z"/><path fill="#FFF" d="M127.89 220.573h39.327l-3.708 41.42l-35.62 9.614v33.226l65.473-18.145l.48-5.396l7.506-84.08l.779-8.576H127.89zm0-64.719v.078h77.143l.64-7.178l1.456-16.191l.763-8.568H127.89z"/></svg>
+              <div>
+                <h3 class="skill__name">HTML</h3>
+                <p class="skill__level">Advanced</p>
+                <div class="skill__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <p class="skill__meta">ITIS Leonardo da Vinci</p>
+              </div>
+            </li>
+          <li class="skill" data-level="3">
+              <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 256 361"><path fill="#264DE4" d="M127.844 360.088L23.662 331.166L.445 70.766h255.11l-23.241 260.36z"/><path fill="#2965F1" d="m212.417 314.547l19.86-222.49H128V337.95z"/><path fill="#EBEBEB" d="m53.669 188.636l2.862 31.937H128v-31.937zm-5.752-64.641l2.903 31.937H128v-31.937zM128 271.58l-.14.037l-35.568-9.604l-2.274-25.471h-32.06l4.474 50.146l65.421 18.16l.147-.04z"/><path fill="currentColor" d="M60.484 0h38.68v16.176H76.66v16.176h22.506v16.175H60.484zm46.417 0h38.681v14.066h-22.505v2.813h22.505v32.352h-38.68V34.46h22.505v-2.813H106.9zm46.418 0H192v14.066h-22.505v2.813H192v32.352h-38.681V34.46h22.505v-2.813H153.32z"/><path fill="#FFF" d="m202.127 188.636l5.765-64.641H127.89v31.937h45.002l-2.906 32.704H127.89v31.937h39.327l-3.708 41.42l-35.62 9.614v33.226l65.473-18.145l.48-5.396l7.506-84.08z"/></svg>
+              <div>
+                <h3 class="skill__name">CSS</h3>
+                <p class="skill__level">Advanced</p>
+                <div class="skill__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <p class="skill__meta">ITIS Leonardo da Vinci</p>
+              </div>
+            </li>
+          <li class="skill" data-level="3">
+              <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 256 256"><path fill="#F7DF1E" d="M0 0h256v256H0z"/><path d="m67.312 213.932l19.590-11.856c3.780 6.701 7.218 12.371 15.465 12.371c7.905 0 12.890-3.092 12.890-15.120v-81.798h24.057v82.138c0 24.917-14.606 36.259-35.916 36.259c-19.245 0-30.416-9.967-36.087-21.996m85.070-2.576l19.588-11.341c5.157 8.421 11.859 14.607 23.715 14.607c9.969 0 16.325-4.984 16.325-11.858c0-8.248-6.530-11.170-17.528-15.980l-6.013-2.580c-17.357-7.387-28.870-16.667-28.870-36.257c0-18.044 13.747-31.792 35.228-31.792c15.294 0 26.292 5.328 34.196 19.247l-18.732 12.030c-4.125-7.389-8.591-10.310-15.465-10.310c-7.046 0-11.514 4.468-11.514 10.310c0 7.217 4.468 10.140 14.778 14.608l6.014 2.577c20.450 8.765 31.963 17.700 31.963 37.804c0 21.654-17.012 33.510-39.867 33.510c-22.339 0-36.774-10.654-43.819-24.574"/></svg>
+              <div>
+                <h3 class="skill__name">JavaScript</h3>
+                <p class="skill__level">Advanced</p>
+                <div class="skill__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <p class="skill__meta">ITIS Leonardo da Vinci</p>
+              </div>
+            </li>
+          <li class="skill" data-level="2">
+              <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 64 64"><path fill="#1F6FB2" d="M10 14v36c0 5 9.8 9 22 9s22-4 22-9V14z"/><path fill="#2E8BD8" d="M10 14v12c0 5 9.8 9 22 9s22-4 22-9V14zM10 32v6c0 5 9.8 9 22 9s22-4 22-9v-6c0 5-9.8 9-22 9s-22-4-22-9z"/><ellipse cx="32" cy="14" rx="22" ry="9" fill="#5FB0F0"/><text x="32" y="53" fill="#fff" font-family="Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">SQL</text></svg>
+              <div>
+                <h3 class="skill__name">SQL</h3>
+                <p class="skill__level">Intermediate</p>
+                <div class="skill__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <p class="skill__meta">ITIS Leonardo da Vinci</p>
+              </div>
+            </li>
+          <li class="skill" data-level="2">
+              <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24"><path fill="#F05032" d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 1 1-1.103 1.038l-2.48-2.48v6.53a1.838 1.838 0 1 1-1.512-.054V8.835a1.838 1.838 0 0 1-.998-2.41L7.636 3.7.45 10.881a1.55 1.55 0 0 0 0 2.189l10.48 10.477a1.55 1.55 0 0 0 2.186 0l10.43-10.43a1.55 1.55 0 0 0 0-2.187"/></svg>
+              <div>
+                <h3 class="skill__name">Git</h3>
+                <p class="skill__level">Intermediate</p>
+                <div class="skill__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <p class="skill__meta">Self-taught</p>
+              </div>
+            </li>
+          <li class="skill" data-level="2">
+              <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              <div>
+                <h3 class="skill__name">GitHub</h3>
+                <p class="skill__level">Intermediate</p>
+                <div class="skill__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <p class="skill__meta">Self-taught</p>
+              </div>
+            </li>
+          <li class="skill" data-level="3">
+              <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24"><path fill="#0078D4" d="M1 1h10.4v10.4H1zM12.6 1H23v10.4H12.6zM1 12.6h10.4V23H1zM12.6 12.6H23V23H12.6z"/></svg>
+              <div>
+                <h3 class="skill__name">Windows 10/11</h3>
+                <p class="skill__level">Advanced</p>
+                <div class="skill__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <p class="skill__meta">Operating system</p>
+              </div>
+            </li>
+          <li class="skill" data-level="1">
+              <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#E95420"/><circle cx="12" cy="12" r="5.4" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="15.6" cy="5.8" r="2.3" fill="#fff" stroke="#E95420" stroke-width="1.1"/><circle cx="15.6" cy="18.2" r="2.3" fill="#fff" stroke="#E95420" stroke-width="1.1"/><circle cx="4.9" cy="12" r="2.3" fill="#fff" stroke="#E95420" stroke-width="1.1"/></svg>
+              <div>
+                <h3 class="skill__name">Linux Ubuntu</h3>
+                <p class="skill__level">Beginner</p>
+                <div class="skill__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <p class="skill__meta">Operating system</p>
+              </div>
+            </li>
+          <li class="skill">
+              <svg class="skill__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 24 24"><defs><linearGradient id="gem-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4285F4"/><stop offset=".55" stop-color="#9B72CB"/><stop offset="1" stop-color="#D96570"/></linearGradient></defs><path fill="url(#gem-grad)" d="M12 0c.6 6.3 5.7 11.4 12 12-6.3.6-11.4 5.7-12 12-.6-6.3-5.7-11.4-12-12C6.3 11.4 11.4 6.3 12 0z"/></svg>
+              <div>
+                <h3 class="skill__name">Generative AI</h3>
+                <p class="skill__level">Certified</p>
+                <p class="skill__meta">Google AI Professional</p>
+              </div>
+            </li>
+        </ul>
       </section>
 
       <!-- Certifications -->

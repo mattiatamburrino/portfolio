@@ -145,32 +145,99 @@
     });
   }
 
-  /* ---------- Carosello delle competenze ---------- */
-  // Ogni riga viene duplicata per uno scorrimento continuo senza "salti".
-  // Con "riduci movimento" attivo le righe restano ferme e scorrevoli a mano.
-  if (reduceMotion) {
-    root.classList.add('no-marquee');
-  } else {
-    const SPEED = 42; // pixel al secondo
-    $$('.marquee__track').forEach((track) => {
-      const originals = [...track.children];
-      const cloneSet = () => originals.forEach((el) => {
-        const copy = el.cloneNode(true);
-        copy.setAttribute('aria-hidden', 'true');
-        copy.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
-        track.appendChild(copy);
+  /* ---------- Carosello delle aree ---------- */
+  // Avanza da solo ogni INTERVAL ms; si ferma con il mouse sopra, col focus dentro,
+  // quando non è visibile e con "riduci movimento". Frecce e pallini per muoversi a mano.
+  const carousel = $('.carousel');
+  if (carousel) {
+    const INTERVAL = 6000;
+    const viewport = $('.carousel__viewport', carousel);
+    const slides = $$('.focus__item', carousel);
+    const dotsBox = $('.carousel__dots', carousel);
+    carousel.style.setProperty('--interval', `${INTERVAL}ms`);
+
+    const step = () => slides[1].offsetLeft - slides[0].offsetLeft;
+    const perView = () => Math.max(1, Math.round(viewport.clientWidth / step()));
+    const pages = () => slides.length - perView() + 1;
+    const current = () => Math.round(viewport.scrollLeft / step());
+
+    let dots = [];
+    const buildDots = () => {
+      dotsBox.innerHTML = '';
+      dots = Array.from({ length: pages() }, (_, i) => {
+        const d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'carousel__dot';
+        d.addEventListener('click', () => { goTo(i); restart(); });
+        dotsBox.appendChild(d);
+        return d;
       });
-      // metà traccia deve coprire almeno la larghezza dello schermo
-      let guard = 0;
-      while (track.scrollWidth < window.innerWidth * 1.1 && guard++ < 6) cloneSet();
-      [...track.children].forEach((el) => {
-        const copy = el.cloneNode(true);
-        copy.setAttribute('aria-hidden', 'true');
-        copy.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
-        track.appendChild(copy);
+      syncDots();
+    };
+    const syncDots = () => {
+      const i = Math.min(current(), dots.length - 1);
+      dots.forEach((d, k) => {
+        // riavvia l'animazione di riempimento sul pallino attivo
+        if (k === i && !d.classList.contains('is-active')) {
+          d.classList.add('is-active');
+        } else if (k !== i) {
+          d.classList.remove('is-active');
+        }
       });
-      track.style.setProperty('--dur', `${Math.round(track.scrollWidth / 2 / SPEED)}s`);
+    };
+    const goTo = (i) => {
+      const n = pages();
+      const target = ((i % n) + n) % n; // dall'ultima torna alla prima
+      viewport.scrollTo({ left: target * step(), behavior: reduceMotion ? 'auto' : 'smooth' });
+      // il pallino cambia subito, senza aspettare la fine dello scorrimento
+      dots.forEach((d, k) => d.classList.toggle('is-active', k === target));
+    };
+
+    let timer = null;
+    let paused = false;
+    let visible = false;
+    const stop = () => { clearTimeout(timer); timer = null; };
+    const restart = () => {
+      stop();
+      // riavvia il riempimento del pallino attivo
+      dots.forEach((d) => d.classList.remove('is-active'));
+      requestAnimationFrame(syncDots);
+      if (reduceMotion || paused || !visible || document.hidden) return;
+      timer = setTimeout(() => { goTo(current() + 1); }, INTERVAL);
+    };
+    const setPaused = (v) => { paused = v; carousel.classList.toggle('is-paused', v); if (!v) restart(); else stop(); };
+
+    if (reduceMotion) carousel.classList.add('no-autoplay');
+
+    $('.carousel__btn--prev', carousel).addEventListener('click', () => { goTo(current() - 1); });
+    $('.carousel__btn--next', carousel).addEventListener('click', () => { goTo(current() + 1); });
+
+    // a scorrimento finito (frecce, swipe, timer) aggiorna i pallini e riparte il conto
+    let scrollEnd;
+    viewport.addEventListener('scroll', () => {
+      clearTimeout(scrollEnd);
+      scrollEnd = setTimeout(restart, 120);
+    }, { passive: true });
+
+    carousel.addEventListener('mouseenter', () => setPaused(true));
+    carousel.addEventListener('mouseleave', () => setPaused(false));
+    carousel.addEventListener('focusin', () => setPaused(true));
+    carousel.addEventListener('focusout', (e) => { if (!carousel.contains(e.relatedTarget)) setPaused(false); });
+    viewport.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(current() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(current() - 1); }
     });
+    document.addEventListener('visibilitychange', restart);
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; restart(); }, { threshold: 0.4 })
+      .observe(carousel);
+
+    let resizeT;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeT);
+      resizeT = setTimeout(() => { buildDots(); goTo(Math.min(current(), pages() - 1)); }, 150);
+    }, { passive: true });
+
+    buildDots();
   }
 
   /* ---------- Copia email + notifica ---------- */

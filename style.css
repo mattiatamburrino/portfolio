@@ -900,11 +900,123 @@ h4 {
   inherits: false;
 }
 
-.focus {
+/* Carosello delle aree: frecce ai lati, una card per volta */
+.carousel {
+  --per-view: 3;
+  --gap: 1.25rem;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem;
-  margin-bottom: 2.75rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.75rem;
+  margin-bottom: 3rem;
+}
+
+.carousel__viewport {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-block: 10px;           /* spazio per il sollevamento della card */
+  border-radius: var(--radius);
+  outline-offset: 2px;
+}
+
+.carousel__viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel__track {
+  display: flex;
+  gap: var(--gap);
+}
+
+.carousel .focus__item {
+  flex: 0 0 calc((100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view));
+  scroll-snap-align: start;
+}
+
+.carousel__btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.25s, color 0.25s, background 0.25s, transform 0.25s var(--ease);
+}
+
+.carousel__btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.carousel__btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  transform: scale(1.06);
+}
+
+.carousel__btn:active {
+  transform: scale(0.94);
+}
+
+/* Pallini: quello attivo si riempie mentre passa il tempo fino alla card successiva */
+.carousel__dots {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.carousel__dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: width 0.4s var(--ease), background 0.3s;
+}
+
+.carousel__dot.is-active {
+  width: 34px;
+}
+
+.carousel__dot.is-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left;
+  animation: dot-fill var(--interval, 6s) linear forwards;
+}
+
+.carousel.is-paused .carousel__dot.is-active::after,
+.carousel.no-autoplay .carousel__dot.is-active::after {
+  animation-play-state: paused;
+}
+
+.carousel.no-autoplay .carousel__dot.is-active::after {
+  animation: none;
+}
+
+@keyframes dot-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 .focus__item {
@@ -1049,7 +1161,7 @@ h4 {
   transition: transform 0.5s var(--ease);
 }
 
-.marquee.is-visible .skill__dots span::after,
+.skills-grid.is-visible .skill__dots span::after,
 html:not(.js) .skill__dots span::after {
   transform: scaleX(var(--fill, 0));
 }
@@ -1063,47 +1175,14 @@ html:not(.js) .skill__dots span::after {
   --fill: 1;
 }
 
-/* Carosello delle competenze: due righe che scorrono in versi opposti */
-.marquee {
+/* Griglia ferma delle competenze */
+.skills-grid {
   display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 1rem;
-  /* esce dal contenitore fino ai bordi della pagina */
-  margin-inline: calc(50% - 50vw);
-}
-
-.marquee__row {
-  overflow: hidden;
-  padding-block: 6px;            /* spazio per l'ombra e il sollevamento */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-}
-
-.marquee__track {
-  display: flex;
-  gap: 1rem;
-  width: max-content;
   margin: 0;
   padding: 0;
   list-style: none;
-  animation: marquee var(--dur, 40s) linear infinite;
-}
-
-.marquee__row--reverse .marquee__track {
-  animation-direction: reverse;
-}
-
-/* pausa quando il cursore è sopra, per leggere con calma */
-.marquee__row:hover .marquee__track {
-  animation-play-state: paused;
-}
-
-@keyframes marquee {
-  to { transform: translateX(calc(-50% - 0.5rem)); }
-}
-
-.marquee .skill {
-  flex: 0 0 auto;
-  width: 296px;
 }
 
 .skill__meta {
@@ -1118,26 +1197,6 @@ html:not(.js) .skill__dots span::after {
 .skill__meta::before {
   content: "↳ ";
   color: var(--accent-strong);
-}
-
-/* Senza animazioni (o senza JS): riga scorrevole a mano */
-html:not(.js) .marquee__row,
-.no-marquee .marquee__row {
-  overflow-x: auto;
-  -webkit-mask-image: none;
-  mask-image: none;
-  scroll-snap-type: x mandatory;
-}
-
-html:not(.js) .marquee__track,
-.no-marquee .marquee__track {
-  animation: none;
-  padding-inline: max(1.25rem, calc(50vw - 560px));
-}
-
-html:not(.js) .marquee .skill,
-.no-marquee .marquee .skill {
-  scroll-snap-align: start;
 }
 
 /* Certificazioni */
@@ -1689,18 +1748,21 @@ html:not(.js) .marquee .skill,
     grid-template-columns: 1fr;
   }
 
-  .focus {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .carousel {
+    --per-view: 2;
   }
 }
 
 @media (max-width: 720px) {
-  .marquee .skill {
-    width: 232px;
+  .carousel {
+    --per-view: 1;
+    --gap: 1rem;
+    column-gap: 0.5rem;
   }
 
-  .focus {
-    grid-template-columns: 1fr;
+  .carousel__btn {
+    width: 38px;
+    height: 38px;
   }
 
   .nav__toggle {
